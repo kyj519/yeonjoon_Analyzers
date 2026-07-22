@@ -136,6 +136,7 @@ void HadronAnalyzer::ValidateBPHStudy() {
       !customBPH_->lambdaCToPKPi().available())
     throw SKNano::ConfigError(
         "[HadronAnalyzer] BPHStudy requires the complete CustomBPH schema");
+  customBPH_->validateRequired();
 }
 
 void HadronAnalyzer::BookBPHStudy() {

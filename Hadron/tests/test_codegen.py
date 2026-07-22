@@ -16,6 +16,7 @@ required = (
     "const LambdaCToPKPiViewCollection &lambdaC() const",
     "HadronTrackView proton() const",
     "Snapshot snapshot() const",
+    "void validateRequired() const",
     "[CustomBPHInput] stale row view",
     "[CustomBPHInput] missing LambdaCToPKPi_pt",
     "[CustomBPHInput] length mismatch for LambdaCToPKPi_pt",

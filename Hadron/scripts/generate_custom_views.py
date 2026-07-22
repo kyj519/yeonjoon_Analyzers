@@ -138,6 +138,20 @@ def emit_collection(collection_name: str, config: dict) -> list[str]:
     lines.extend([
         "",
         "  bool available() const { return count_.available(); }",
+        "  void validateConfiguration() const {",
+        "    if (!available())",
+        f"      throw SKNano::ConfigError(\"[CustomBPHInput] missing {count_name}\");",
+    ])
+    for branch, _ in fields:
+        if branch in optional_fields:
+            continue
+        method = branch[len(prefix):] if branch.startswith(prefix) else branch
+        lines.extend([
+            f"    if (!{method}_.available())",
+            f"      throw SKNano::ConfigError(\"[CustomBPHInput] missing {branch}\");",
+        ])
+    lines.extend([
+        "  }",
         "  std::uint64_t epoch() const { return analyzer_->eventEpoch; }",
         "  std::size_t size() const {",
         "    Validate();",
@@ -278,6 +292,12 @@ def generate(schema: dict) -> str:
         ])
     lines.append(
         "  const LambdaCToPKPiViewCollection &lambdaC() const { return lambdaCToPKPi_; }")
+    lines.append("  void validateRequired() const {")
+    for _, config in collections.items():
+        view = config["view_name"]
+        member = view[0].lower() + view[1:] + "_"
+        lines.append(f"    {member}.validateConfiguration();")
+    lines.append("  }")
     lines.append("private:")
     for _, config in collections.items():
         view = config["view_name"]
